@@ -1,0 +1,8 @@
+// Gradle init script for makeBundle.sh: builds the app (and its test APK) as
+// <applicationId>.devicetest, a separate app on the phone next to the real WorkTime, so the release
+// check never touches the real app's data. deviceTest.py uses the same suffix (TEST_SUFFIX).
+allprojects { p ->
+    p.plugins.withId("com.android.application") {
+        p.android.defaultConfig.applicationIdSuffix = ".devicetest"
+    }
+}

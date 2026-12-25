@@ -1,0 +1,40 @@
+# The bundle for the release check on a real phone (tools/deviceTest): the previous release's debug
+# APK, the new debug APK and the test APK (all signed with one key), the script, its test data and the
+# app's texts. Download "worktime-device-test" from the run, unpack it next to the phone, run
+# `python3 deviceTest.py` (see tools/deviceTest/README.md).
+# Started by hand before a release (Actions › Device test bundle › Run workflow); also runs when
+# tools/deviceTest changes, so the tool is known to build.
+name: Device test bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      previous:
+        description: "Release tag to upgrade from (empty: the newest v* tag)"
+        required: false
+        default: ""
+  push:
+    branches: ["**"]
+    paths:
+      - "tools/deviceTest/**"
+      - ".github/workflows/device-test-bundle.yml"
+
+jobs:
+  bundle:
+    name: Build the bundle
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the previous release's tag and history
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the APKs and put the bundle together
+        run: tools/deviceTest/makeBundle.sh "${{ inputs.previous }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worktime-device-test
+          path: build/deviceTest/bundle/

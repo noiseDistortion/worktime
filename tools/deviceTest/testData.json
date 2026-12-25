@@ -1,0 +1,278 @@
+{
+ "_about": "Test data and steps for tools/deviceTest/deviceTest.py. package = the real app's id; the script only ever uses <package>.devicetest, the test build makeBundle.sh makes. Nothing in the script knows a feature: it is all here. seed = rows per database table (columns the tested version lacks are left out, tables it lacks skipped); values: @date(n), @workday(n), @ms(<day> hh:mm), @first(table.column), see Template in deviceTest.py. sync = which records the simulated desktop adds, deletes and changes. scenarios = steps through the app by string key (page, tab, tap, tapIfShown, type, expectText, mailApp, shot, back, wait; {\"text\": \"OK\"} = a literal text). secrets = values that must be in no file.",
+ "package": "com.kevinrempel.worktime",
+ "activity": ".MainActivity",
+ "database": "worktime.db",
+ "settingsTab": "tab_settings",
+ "seed": {
+  "sessions": [
+   {
+    "id": 101,
+    "startTime": "@ms(workday(-1) 08:00)",
+    "endTime": "@ms(workday(-1) 16:30)",
+    "placeId": "@first(places.id)"
+   },
+   {
+    "id": 102,
+    "startTime": "@ms(workday(-2) 08:00)",
+    "endTime": "@ms(workday(-2) 16:30)",
+    "placeId": "@first(places.id)"
+   },
+   {
+    "id": 103,
+    "startTime": "@ms(workday(-3) 08:00)",
+    "endTime": "@ms(workday(-3) 16:30)",
+    "placeId": "@first(places.id)"
+   },
+   {
+    "id": 104,
+    "startTime": "@ms(workday(-4) 08:00)",
+    "endTime": "@ms(workday(-4) 16:30)",
+    "placeId": "@first(places.id)"
+   },
+   {
+    "id": 105,
+    "startTime": "@ms(workday(-5) 08:00)",
+    "endTime": "@ms(workday(-5) 16:30)",
+    "placeId": "@first(places.id)"
+   },
+   {
+    "id": 106,
+    "startTime": "@ms(workday(-6) 08:00)",
+    "endTime": "@ms(workday(-6) 16:30)",
+    "placeId": "@first(places.id)"
+   }
+  ],
+  "breaks": [
+   {
+    "id": 101,
+    "sessionId": 101,
+    "startTime": "@ms(workday(-1) 12:00)",
+    "endTime": "@ms(workday(-1) 12:30)"
+   },
+   {
+    "id": 102,
+    "sessionId": 102,
+    "startTime": "@ms(workday(-2) 12:00)",
+    "endTime": "@ms(workday(-2) 12:30)"
+   },
+   {
+    "id": 103,
+    "sessionId": 103,
+    "startTime": "@ms(workday(-3) 12:00)",
+    "endTime": "@ms(workday(-3) 12:30)"
+   },
+   {
+    "id": 104,
+    "sessionId": 104,
+    "startTime": "@ms(workday(-4) 12:00)",
+    "endTime": "@ms(workday(-4) 12:30)"
+   },
+   {
+    "id": 105,
+    "sessionId": 105,
+    "startTime": "@ms(workday(-5) 12:00)",
+    "endTime": "@ms(workday(-5) 12:30)"
+   },
+   {
+    "id": 106,
+    "sessionId": 106,
+    "startTime": "@ms(workday(-6) 12:00)",
+    "endTime": "@ms(workday(-6) 12:30)"
+   }
+  ],
+  "days_off": [
+   {
+    "date": "@workday(-8)",
+    "type": "VACATION"
+   },
+   {
+    "date": "@workday(-9)",
+    "type": "VACATION"
+   },
+   {
+    "date": "@workday(-10)",
+    "type": "VACATION"
+   },
+   {
+    "date": "@workday(-12)",
+    "type": "SICK"
+   }
+  ],
+  "hour_changes": [
+   {
+    "id": 100,
+    "validFrom": "@date(-60)",
+    "targets": "360,360,360,360,360,0,0",
+    "vacationDays": 28
+   }
+  ],
+  "day_tasks": [
+   {
+    "id": 100,
+    "date": "@workday(-1)",
+    "position": 0,
+    "text": "Seed task 1",
+    "minutes": 60,
+    "activityId": "@first(activities.id)"
+   },
+   {
+    "id": 101,
+    "date": "@workday(-1)",
+    "position": 1,
+    "text": "Seed task 2",
+    "minutes": 60,
+    "activityId": "@first(activities.id)"
+   },
+   {
+    "id": 102,
+    "date": "@workday(-2)",
+    "position": 0,
+    "text": "Seed task 1",
+    "minutes": 60,
+    "activityId": "@first(activities.id)"
+   },
+   {
+    "id": 103,
+    "date": "@workday(-2)",
+    "position": 1,
+    "text": "Seed task 2",
+    "minutes": 60,
+    "activityId": "@first(activities.id)"
+   }
+  ],
+  "tags": [
+   {
+    "uid": "04:A2:1B:7C",
+    "name": "Desk",
+    "createdAt": "@ms(date(-30) 09:00)",
+    "placeId": "@first(places.id)"
+   }
+  ],
+  "company_days": [
+   {
+    "monthDay": "12-24"
+   }
+  ]
+ },
+ "sync": {
+  "folder": "0-WorkTimeTest",
+  "filePrefix": "worktime-sync-",
+  "ui": {
+   "page": "bk_title",
+   "chooseFolder": "bk_auto",
+   "syncSwitch": "sy_title",
+   "syncNow": "sy_now",
+   "conflicts": "sy_conflicts"
+  },
+  "lists": {
+   "sessions": "sessions",
+   "breaks": "breaks",
+   "daysOff": "days_off",
+   "tasks": "day_tasks"
+  },
+  "record": {
+   "list": "tasks",
+   "field": "date",
+   "key": "tasks:{}",
+   "table": "day_tasks",
+   "column": "text",
+   "listColumn": "text",
+   "phoneValue": "Phone edit",
+   "desktopValue": "Desktop edit"
+  },
+  "newRecord": {
+   "list": "daysOff",
+   "field": "date",
+   "key": "dayoff:{}",
+   "table": "days_off",
+   "item": {
+    "date": "@date(30)",
+    "type": "SICK"
+   }
+  }
+ },
+ "scenarios": [
+  {
+   "name": "sick-leave mail",
+   "steps": [
+    {
+     "page": "sick_title"
+    },
+    {
+     "tap": "sick_name"
+    },
+    {
+     "type": "Test Person"
+    },
+    {
+     "tap": "save"
+    },
+    {
+     "tap": "sick_secretary"
+    },
+    {
+     "type": "secretary@example.org"
+    },
+    {
+     "tap": "save"
+    },
+    {
+     "tap": "sick_birth"
+    },
+    {
+     "tap": {
+      "text": "OK"
+     }
+    },
+    {
+     "tap": "sick_insurance"
+    },
+    {
+     "type": "Z123456789"
+    },
+    {
+     "tap": "save"
+    },
+    {
+     "shot": "details"
+    },
+    {
+     "tab": "tab_today"
+    },
+    {
+     "tap": "sick_report"
+    },
+    {
+     "tap": "sick_open_mail"
+    },
+    {
+     "mailApp": {
+      "contains": [
+       "secretary@example.org",
+       "Test Person",
+       "Z123456789"
+      ]
+     }
+    },
+    {
+     "tab": "tab_today"
+    },
+    {
+     "tap": "sick_back_now"
+    },
+    {
+     "tapIfShown": "sick_not_now"
+    },
+    {
+     "shot": "back-at-work"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  "1990-01-01",
+  "01.01.1990",
+  "Z123456789"
+ ]
+}

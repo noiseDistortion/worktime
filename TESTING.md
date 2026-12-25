@@ -55,16 +55,31 @@ emulator needs. Two things to know:
 When you add a database version: export its schema (build once, commit the new
 `app/schemas/.../N.json`) and add a step to `MigrationTest`.
 
+## Release check on a real phone (`tools/deviceTest`)
+
+Before a release, on a phone over USB: `deviceTest.py` installs the previous release with test
+data, updates it to the new build and checks every table and row survived, opens every tab and
+Settings page (screenshots in English and German), syncs through the real folder picker with a
+simulated desktop (new, deleted and conflicting record), opens the sick-leave mail in the real mail
+app, checks the secrets are in no file, and runs the instrumented tests on the phone. The APKs are a
+test build under their own package name (`…worktime.devicetest`), a separate app next to the real
+WorkTime: the phone's own WorkTime data is never touched, and the test app is removed at the end.
+
+The APKs come as one bundle: Actions › **Device test bundle** › Run workflow, or
+`tools/deviceTest/makeBundle.sh` where the Android SDK is. The computer with the phone needs only
+Python 3 and adb. Details: `tools/deviceTest/README.md`. What it checks is set in
+`tools/deviceTest/testData.json`; a new feature's checks go into `app/src/androidTest`, which the
+release check runs on the phone too.
+
 ## By hand on a real phone
 
-Things an emulator can't show. Use a spare phone or back up first (Settings › Backup).
+Things neither an emulator nor the release check can show. Use a spare phone or back up first
+(Settings › Backup).
 
 | What | How | When |
 |---|---|---|
 | Real sync with the desktop | Phone and desktop on the same Nextcloud or Seafile folder: change something on each side, check it arrives on the other, make one conflict. | Once after a change to sync or backup |
-| Update keeps the data | Install the new APK over the last release that has data in it; everything still there. | Every release |
 | NFC tags | Sign in and out with a tag. | After a change to tags or sign-in |
 | Widget and notifications | Home-screen widget and the status notification update while signed in and on a break. | After a change to them |
-| Mail app | "Report sick" opens your mail app with the text filled in. | After a change to the sick-leave mails |
-| German | A short look at the screens with the phone set to German. | New texts |
+| German | Look through the `de-*` screenshots of the release check (`screens/`). | New texts |
 | Signing key | The release APK installs as an update over the previous release (same key, or a rotation with lineage). | When the signing key changes |
